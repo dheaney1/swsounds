@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#06060d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Soundboard — Picker</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #06060d;
+      --surface: #13131e;
+      --surface-2: #1c1c2a;
+      --border: #262636;
+      --text: #dde0f0;
+      --text-dim: #888aa0;
+      --accent: #f0b428;
+      --green: #50c070;
+      --green-bg: #0d2010;
+      --green-border: #40a060;
+      --blue: #4a9eff;
+      --red: #b03020;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: 180px;
+    }
+    a { color: var(--blue); }
+
+    /* ─── HEADER ─── */
+    header {
+      padding: 14px 14px 12px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    header h1 {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .back-link {
+      display: inline-block;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      text-decoration: none;
+    }
+
+    /* ─── SLOTS ─── */
+    #slots {
+      padding: 14px 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .category-title {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin: 8px 4px 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slot.picked {
+      border-color: var(--green-border);
+      box-shadow: 0 0 12px rgba(80, 192, 112, 0.15);
+    }
+    .slot-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slot-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .slot-num {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .slot-warn {
+      font-size: 0.7rem;
+      color: #ff9050;
+      font-style: italic;
+    }
+
+    /* ─── OPTIONS ─── */
+    .option {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option.picked {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .opt-desc {
+      font-size: 0.82rem;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .opt-meta {
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+    .opt-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .opt-actions button {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 6px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt-actions button:active { transform: scale(0.97); }
+    .play-btn.playing {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .play-btn.failed {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .pick-btn {
+      letter-spacing: 0.04em;
+    }
+    .option.picked .pick-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #001;
+      font-weight: 800;
+    }
+
+    /* ─── BOTTOM BAR ─── */
+    #bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(6, 6, 13, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    #progress-count { font-weight: 700; color: var(--text); }
+    #progress-bar {
+      flex: 1;
+      height: 4px;
+      background: #2a2a3a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    #bottom-bar button {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent);
+      color: #001;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    #bottom-bar button.copied {
+      background: var(--green);
+      color: #001;
+    }
+    #bottom-bar button:active { transform: scale(0.98); }
+    details {
+      margin-top: 2px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    summary {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      list-style: none;
+      padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+    #config-out {
+      width: 100%;
+      min-height: 90px;
+      margin-top: 6px;
+      padding: 8px;
+      background: #000;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      resize: vertical;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+
+    #reset-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      padding: 0 14px 8px;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+    #reset-link a { color: var(--red); cursor: pointer; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>★ Pick Your Sounds</h1>
+    <p>Tap <b>▶ Preview</b> to hear a sound, tap <b>Pick</b> to choose it. Selections save automatically. When done, tap <b>Copy Config</b> at the bottom and paste it back to Claude.</p>
+    <a href="./" class="back-link">← Back to soundboard</a>
+  </header>
+
+  <main id="slots"></main>
+
+  <div id="reset-link">
+    <a id="reset">Reset all selections</a>
+  </div>
+
+  <footer id="bottom-bar">
+    <div id="progress-row">
+      <span><span id="progress-count">0</span> / 23 picked</span>
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <button id="copy-btn">Copy Config</button>
+    <details>
+      <summary>Show config text</summary>
+      <textarea id="config-out" readonly></textarea>
+    </details>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const CATEGORIES = [
+      { label: 'Ambient',          slotIds: ['ship_hum','deep_space','imperial_base','jungle','cantina_crowd'] },
+      { label: 'Music',            slotIds: ['music_imperial','music_combat','music_cantina','music_gambling','music_debris','music_dogfight'] },
+      { label: 'Combat & Action',  slotIds: ['blaster','saber_ignite','saber_hum','tie_scream','turbolaser','explosion','hull_impact'] },
+      { label: 'Specific Moments', slotIds: ['imperial_alarm','rancor_roar','chewie_roar','gambling_table','beacon_ping'] },
+    ];
+
+    const SLOTS = {
+      ship_hum: { title: 'Ship Interior Hum', choices: [
+        { desc: 'JediSith Starship — 1hr SWTOR cockpit loop', meta: 'LFL / Bioware', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/JediSith%20Starship%20(1%20hr)%20-%20Star%20Wars%20Background%20Ambience.mp3' },
+        { desc: 'The Outer Worlds spaceship cockpit ASMR (Falcon-like)', meta: 'Obsidian / non-SW', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20SPACESHIP%20COCKPIT%20SOUNDS%20%F0%9F%8E%A7%20For%20Studying%20Relaxing%20Sleeping%20(THE%20OUTER%20WORLDS%20Ambience%20ASMR)_QGf3V5MCbGY.mp3' },
+        { desc: 'TabletopAudio "Star Freighter"', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/156_Star_Freighter.mp3' },
+      ]},
+      deep_space: { title: 'Deep Space', choices: [
+        { desc: 'TabletopAudio "Nostromo" — Alien-style deep-space drone', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/152_Nostromo.mp3' },
+        { desc: 'KOTOR II "Ambience - Dark Side"', meta: 'LFL / Bioware', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/KOTOR2/52_-_ambience_-_dark_side.mp3' },
+        { desc: '"Cryosleep" by Adventure Music (cold drift drone)', meta: 'Royalty-free', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Cryosleep%20-%20by%20Adventure%20Music.mp3' },
+      ]},
+      imperial_base: { title: 'Imperial Base', choices: [
+        { desc: 'SW Battlefront 2 — Kamino Cloning Facility ambience', meta: 'LFL / EA', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20Star%20Wars%20Battlefront%202%20Ambience%20-%20Kamino%20Cloning%20Facility%20%5BASMR%2C%20White%20Noise%2C%20Relaxation%5D%20%23StarWars__2MLiVQgccI.mp3' },
+        { desc: 'Imperial Reactor Shaft Wind (Death-Star-style ducting)', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/(Ambience)%20(Imperial)%20Reactor%20shaft%20wind.mp3' },
+        { desc: 'KOTOR II "Peragus Mining Facility"', meta: 'LFL / Obsidian', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/KOTOR2/06_-_peragus_mining_facility.mp3' },
+      ]},
+      jungle: { title: 'Alien Jungle', choices: [
+        { desc: '"Moon of Endor" — SW ambience', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20Star%20Wars%20Music%20and%20Ambience%20Moon%20of%20Endor_w_gAoTPt1QA.mp3' },
+        { desc: '"Dxun" — SWTOR jungle moon ambience', meta: 'LFL / Bioware', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20Dxun%20(Star%20Wars%20Background%20Ambience)_swTnjyBnuqw.mp3' },
+        { desc: 'Michael Ghelfi "Jungle" (dense alien feel)', meta: 'Ghelfi', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/Ghelfi/Jungle.mp3' },
+      ]},
+      cantina_crowd: { title: 'Cantina Crowd', choices: [
+        { desc: 'TabletopAudio "Alien Night Club"', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/17_Alien_Night_Club.mp3' },
+        { desc: 'TabletopAudio "Busy Space Port"', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/16_Busy_Space_Port.mp3' },
+        { desc: '"Outer-Rim Cantina" SW Background Ambience', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Outer-Rim%20Cantina%20(Star%20Wars%20Background%20Ambience).mp3' },
+      ]},
+      music_imperial: { title: 'Music — Imperial Infiltration', choices: [
+        { desc: 'John Williams ESB "Lando\'s Palace"', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%202%20-%2006%20-%20Lando%27s%20Palace.mp3' },
+        { desc: '"Darkside" — fan-composed Imperial-March-coded theme', meta: 'Fan-composed', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/darkside.mp3' },
+        { desc: '"March01" — Imperial-march-flavored fan track', meta: 'Fan-composed', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/march01.mp3' },
+      ]},
+      music_combat: { title: 'Music — Combat Action', choices: [
+        { desc: 'John Williams ESB "Attacking A Star Destroyer"', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%202%20-%2003%20-%20Attacking%20A%20Star%20Destroyer.mp3' },
+        { desc: 'John Williams ROTJ "The Forest Battle"', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20VI%20-%20CD%202%20-%2012%20-%20The%20Forest%20Battle%20(Concert%20Suite).mp3' },
+        { desc: 'Open-Galaxy "battle" — fan-orchestrated SW-style', meta: 'Fan-composed', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/battle.mp3' },
+      ]},
+      music_cantina: { title: 'Music — Cantina Swagger', choices: [
+        { desc: 'THE Cantina Band track (John Williams)', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Cantina%20band.mp3' },
+        { desc: '"Juma Juice" — Cantina music compilation', meta: 'LFL compilation', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Star%20Wars%20%27Juma%20Juice%27%20(Cantina%20Music%20Compilation).mp3' },
+        { desc: 'Open-Galaxy "cantina" — fan cantina track', meta: 'Fan-composed', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/cantina.mp3' },
+      ]},
+      music_gambling: { title: 'Music — Tense Gambling', choices: [
+        { desc: 'John Williams "Lando\'s Palace" (the literal Lando theme)', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%202%20-%2006%20-%20Lando%27s%20Palace.mp3' },
+        { desc: '"Cantina band 3" — sultry alt arrangement', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Cantina%20band%203.mp3' },
+        { desc: '"Bountyhunter" — tense sabacc-table fan track', meta: 'Fan-composed', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/bountyhunter.mp3' },
+      ]},
+      music_debris: { title: 'Music — Debris Field', choices: [
+        { desc: 'John Williams ESB "Luke\'s Nocturnal Visitor"', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%201%20-%2008%20-%20Luke%27s%20Nocturnal%20Visitor.mp3' },
+        { desc: 'TabletopAudio "Lunar Outpost" — sparse cold-space drone', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/106_Lunar_Outpost.mp3' },
+        { desc: '"GalacticSlumber" — royalty-free space drift', meta: 'CC-BY', url: 'https://raw.githubusercontent.com/Tabletop-RPG-Music/tabletop-rpg-music/master/music/GalacticSlumber.mp3' },
+      ]},
+      music_dogfight: { title: 'Music — Dogfight', choices: [
+        { desc: 'John Williams "Asteroid Chase" (ESB)', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Music%20Asteroid%20chase.mp3' },
+        { desc: 'John Williams "Falcon vs The TIE fighters"', meta: 'LFL (OST)', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Music%20Falcon%20vs%20The%20TIE%20fighters.mp3' },
+        { desc: '"GalacticValor" — royalty-free orchestral', meta: 'CC-BY', url: 'https://raw.githubusercontent.com/Tabletop-RPG-Music/tabletop-rpg-music/master/music/GalacticValor.mp3' },
+      ]},
+      blaster: { title: 'Blaster Fire', choices: [
+        { desc: 'Movie "Blaster.wav" — actual SW blaster', meta: 'LFL', url: 'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Blaster.wav' },
+        { desc: 'Ben Burtt blaster bolt compilation', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Weapons/Blasters%20.mp3' },
+        { desc: 'ondras/star-wars blaster0 — clean fan-game bolt', meta: 'Mixed', url: 'https://raw.githubusercontent.com/ondras/star-wars/master/sfx/blaster0.mp3' },
+      ]},
+      saber_ignite: { title: 'Saber Ignite', choices: [
+        { desc: 'alvinj/Lightsaber "SaberOn" — classic snap-hiss', meta: 'LFL fan-archive', url: 'https://raw.githubusercontent.com/alvinj/Lightsaber/master/resources/sound-effects/renamed/SaberOn.wav' },
+        { desc: 'Movie "Lightsaber On.wav"', meta: 'LFL', url: 'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Lightsaber%20On.wav' },
+        { desc: 'Jedi Survivor — Cal Kestis (Blue) boot1', meta: 'LFL / Respawn', url: 'https://raw.githubusercontent.com/Ferase/JediSurvivor-Soundfonts/main/Proffie/Cal%20Kestis/Cal%20Kestis%20%28Normal%29/Cal%20Kestis%20%28Blue%29/boot/boot1.wav' },
+      ]},
+      saber_hum: { title: 'Saber Hum (hold)', choices: [
+        { desc: 'GyverSaber HUM — clean loop-ready hum', meta: 'Fan-recreation', url: 'https://raw.githubusercontent.com/AlexGyver/EnglishProjects/master/GyverSaber/SDsounds/HUM.wav' },
+        { desc: 'alvinj/Lightsaber "hum-2" — canonical theforce.net drone', meta: 'LFL fan-archive', url: 'https://raw.githubusercontent.com/alvinj/Lightsaber/master/resources/sound-effects/renamed/hum-2.wav' },
+        { desc: 'Jedi Survivor — Cal Kestis (Blue) hum1', meta: 'LFL / Respawn', url: 'https://raw.githubusercontent.com/Ferase/JediSurvivor-Soundfonts/main/Proffie/Cal%20Kestis/Cal%20Kestis%20%28Normal%29/Cal%20Kestis%20%28Blue%29/hum/hum1.wav' },
+      ]},
+      tie_scream: { title: 'TIE Fighter Scream', choices: [
+        { desc: '"TIE fighter flyby 2" — iconic Ben Burtt scream', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Vehicles/TIE%20fighter%20flyby%202.mp3' },
+        { desc: 'Movie "Tie Fighter.wav"', meta: 'LFL', url: 'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Tie%20Fighter.wav' },
+        { desc: 'Open-Galaxy TIE engine pass (longer / loopable)', meta: 'LFL-derived fan-game', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/engine01_tiefighter.wav' },
+      ]},
+      turbolaser: { title: 'Turbolaser', choices: [
+        { desc: 'Open-Galaxy "Turbolaser" — deep capital-ship thump', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/Turbolaser.wav' },
+        { desc: '"Trench tower cannons" — Death Star surface fire', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Weapons/Trench%20tower%20cannons.mp3' },
+        { desc: '"Quadlaser turret fire" — Falcon quad-cannon burst', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Weapons/Quadlaser%20turret%20fire.mp3' },
+      ]},
+      explosion: { title: 'Explosion', choices: [
+        { desc: 'Proton torpedo explosion (Death-Star-style)', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/proton_explosion1.wav' },
+        { desc: '"TIE fighter explode" — classic SW ship-pop', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Vehicles/TIE%20fighter%20explode.mp3' },
+        { desc: 'Mid-size ship-burst explosion', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/mid_explosion_01.wav' },
+      ]},
+      hull_impact: { title: 'Hull Impact', choices: [
+        { desc: 'Unshielded hull hit — heavy damage', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/impact02_unshieldedhit.wav' },
+        { desc: 'Laser hit on shields ("bzzzt-thump")', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/impact01_laserhitshield.wav' },
+        { desc: 'Falcon-style "Electrical trouble" — sparking damage', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Vehicles/Electrical%20trouble.mp3' },
+      ]},
+      imperial_alarm: { title: 'Imperial Alarm', choices: [
+        { desc: '"Battle alarm" — SW Imperial battle-alert klaxon', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Alarms/Battle%20alarm.mp3' },
+        { desc: '"Alarm - guns" — gunnery station alert', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Alarms/Alarm%20-%20guns.mp3' },
+        { desc: 'Open-Galaxy "Beep Warning" — repeating tone', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/beep_warning.mp3' },
+      ]},
+      rancor_roar: { title: 'Rancor Roar', warn: 'No clean rancor.wav on accessible CDNs — these are nearest substitutes.', choices: [
+        { desc: '"Gamorrean guard death sound" (same Ben Burtt creature family)', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Voices/gamorrean%20guard%20death%20sound.mp3' },
+        { desc: '"Jabba laugh" (palette match for the scene)', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Voices/Jabba%20laugh.mp3' },
+        { desc: 'Generic creature growl (current placeholder)', meta: 'Phaser3 MIT', url: 'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl1.mp3' },
+      ]},
+      chewie_roar: { title: 'Chewie Roar', choices: [
+        { desc: 'Movie "Chewbacca.wav"', meta: 'LFL', url: 'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Chewbacca.wav' },
+        { desc: '"Chewbacca roar" — classic howl', meta: 'LFL', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Voices/Chewbacca%20roar.mp3' },
+        { desc: 'Xifax soundbank chwbc_05 (one of 15 variants)', meta: 'LFL', url: 'https://raw.githubusercontent.com/Xifax/starwars-soundbank/master/app/src/main/res/raw/chwbc_05.mp3' },
+      ]},
+      gambling_table: { title: 'Gambling Table', choices: [
+        { desc: 'KOTOR "Pazaak" — actual SW card-game theme', meta: 'LFL / Bioware', url: 'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/KOTOR/14%20Pazaak.mp3' },
+        { desc: 'TabletopAudio "Cyberpunk Bar" — gritty gambling ambience', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/181_Cyberpunk_Bar.mp3' },
+        { desc: 'TabletopAudio "Cotton Club" — smoky jazz casino energy', meta: 'CC-BY-NC-ND', url: 'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/145_Cotton_Club.mp3' },
+      ]},
+      beacon_ping: { title: 'Beacon Ping', choices: [
+        { desc: 'R2-D2 chirp/blast', meta: 'LFL', url: 'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/R2D2%20Blast.wav' },
+        { desc: 'Homing beacon idle ping (looping sonar)', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/homing_beacon_idle3.wav' },
+        { desc: 'Target-lock beep', meta: 'LFL-derived', url: 'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/beep02_targetlock.mp3' },
+      ]},
+    };
+
+    const STATE_KEY = 'sb-picker-selections';
+    const selections = (() => {
+      try { return JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); }
+      catch { return {}; }
+    })();
+
+    let currentAudio = null;
+    let currentPlayBtn = null;
+
+    function stopPreview() {
+      if (currentAudio) {
+        currentAudio.pause();
+        try { currentAudio.currentTime = 0; } catch (_) {}
+      }
+      if (currentPlayBtn) {
+        currentPlayBtn.classList.remove('playing');
+        currentPlayBtn.textContent = '▶ Preview';
+      }
+      currentAudio = null;
+      currentPlayBtn = null;
+    }
+
+    function togglePreview(url, btn) {
+      if (currentPlayBtn === btn) { stopPreview(); return; }
+      stopPreview();
+      const a = new Audio(url);
+      a.volume = 0.75;
+      a.addEventListener('ended', () => {
+        if (currentPlayBtn === btn) stopPreview();
+      });
+      a.addEventListener('error', () => {
+        if (currentPlayBtn !== btn) return;
+        btn.classList.remove('playing');
+        btn.classList.add('failed');
+        btn.textContent = '✗ Failed';
+        currentAudio = null;
+        currentPlayBtn = null;
+        setTimeout(() => {
+          btn.classList.remove('failed');
+          btn.textContent = '▶ Preview';
+        }, 1800);
+      });
+      a.play().catch(() => {});
+      btn.classList.add('playing');
+      btn.textContent = '■ Stop';
+      currentAudio = a;
+      currentPlayBtn = btn;
+    }
+
+    function pick(slotId, optIdx, slotEl) {
+      stopPreview();
+      selections[slotId] = optIdx;
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(selections)); } catch (_) {}
+      // update visuals for this slot
+      const options = slotEl.querySelectorAll('.option');
+      options.forEach((el, i) => {
+        const isPicked = (i + 1) === optIdx;
+        el.classList.toggle('picked', isPicked);
+        const pickBtn = el.querySelector('.pick-btn');
+        pickBtn.textContent = isPicked ? '✓ Picked' : 'Pick';
+      });
+      slotEl.classList.add('picked');
+      updateProgress();
+    }
+
+    function unpick(slotId, slotEl) {
+      delete selections[slotId];
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(selections)); } catch (_) {}
+      const options = slotEl.querySelectorAll('.option');
+      options.forEach(el => {
+        el.classList.remove('picked');
+        el.querySelector('.pick-btn').textContent = 'Pick';
+      });
+      slotEl.classList.remove('picked');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const slotIds = Object.keys(SLOTS);
+      const total = slotIds.length;
+      const picked = slotIds.filter(id => selections[id]).length;
+      document.getElementById('progress-count').textContent = picked;
+      document.getElementById('progress-fill').style.width = (picked / total * 100) + '%';
+      const cfg = slotIds
+        .filter(id => selections[id])
+        .map(id => id + ':' + selections[id])
+        .join(', ');
+      document.getElementById('config-out').value = cfg || '(no selections yet)';
+    }
+
+    function render() {
+      const slotsRoot = document.getElementById('slots');
+      let slotNum = 0;
+      for (const cat of CATEGORIES) {
+        const catTitle = document.createElement('div');
+        catTitle.className = 'category-title';
+        catTitle.textContent = cat.label;
+        slotsRoot.appendChild(catTitle);
+
+        for (const slotId of cat.slotIds) {
+          slotNum += 1;
+          const slot = SLOTS[slotId];
+          if (!slot) continue;
+
+          const slotEl = document.createElement('section');
+          slotEl.className = 'slot';
+          slotEl.dataset.slotId = slotId;
+          if (selections[slotId]) slotEl.classList.add('picked');
+
+          const head = document.createElement('div');
+          head.className = 'slot-head';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'slot-title';
+          titleEl.textContent = slot.title;
+          const numEl = document.createElement('div');
+          numEl.className = 'slot-num';
+          numEl.textContent = '#' + slotNum;
+          head.appendChild(titleEl);
+          head.appendChild(numEl);
+          slotEl.appendChild(head);
+
+          if (slot.warn) {
+            const warn = document.createElement('div');
+            warn.className = 'slot-warn';
+            warn.textContent = '⚠ ' + slot.warn;
+            slotEl.appendChild(warn);
+          }
+
+          slot.choices.forEach((choice, i) => {
+            const optIdx = i + 1;
+            const optEl = document.createElement('div');
+            optEl.className = 'option';
+            if (selections[slotId] === optIdx) optEl.classList.add('picked');
+
+            const descEl = document.createElement('div');
+            descEl.className = 'opt-desc';
+            descEl.textContent = optIdx + '. ' + choice.desc;
+            optEl.appendChild(descEl);
+
+            if (choice.meta) {
+              const metaEl = document.createElement('div');
+              metaEl.className = 'opt-meta';
+              metaEl.textContent = choice.meta;
+              optEl.appendChild(metaEl);
+            }
+
+            const actions = document.createElement('div');
+            actions.className = 'opt-actions';
+            const playBtn = document.createElement('button');
+            playBtn.className = 'play-btn';
+            playBtn.type = 'button';
+            playBtn.textContent = '▶ Preview';
+            playBtn.addEventListener('click', () => togglePreview(choice.url, playBtn));
+            const pickBtn = document.createElement('button');
+            pickBtn.className = 'pick-btn';
+            pickBtn.type = 'button';
+            pickBtn.textContent = selections[slotId] === optIdx ? '✓ Picked' : 'Pick';
+            pickBtn.addEventListener('click', () => {
+              if (selections[slotId] === optIdx) {
+                unpick(slotId, slotEl);
+              } else {
+                pick(slotId, optIdx, slotEl);
+              }
+            });
+            actions.appendChild(playBtn);
+            actions.appendChild(pickBtn);
+            optEl.appendChild(actions);
+
+            slotEl.appendChild(optEl);
+          });
+
+          slotsRoot.appendChild(slotEl);
+        }
+      }
+      updateProgress();
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', async (e) => {
+      const cfg = document.getElementById('config-out').value;
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(cfg);
+        btn.textContent = '✓ Copied — paste back to Claude';
+        btn.classList.add('copied');
+      } catch (_) {
+        // Fallback: select the textarea
+        const ta = document.getElementById('config-out');
+        ta.focus();
+        ta.select();
+        btn.textContent = '↑ Select the text above & copy';
+      }
+      setTimeout(() => {
+        btn.textContent = 'Copy Config';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      if (!confirm('Clear all selections?')) return;
+      for (const k of Object.keys(selections)) delete selections[k];
+      try { localStorage.removeItem(STATE_KEY); } catch (_) {}
+      stopPreview();
+      document.getElementById('slots').innerHTML = '';
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
