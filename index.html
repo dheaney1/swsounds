@@ -1,82 +1,49 @@
 <!--
-SESSION SOUNDBOARD — AUDIO URL MANIFEST
-=======================================
-All sources are publicly accessible direct files served via raw.githubusercontent.com.
-No CORS attribute is set on <audio>, so playback works without ACAO headers.
-Verified HTTP 200 + audio/* Content-Type on 2026-05-14.
+SESSION SOUNDBOARD — AUDIO URL MANIFEST (v2 — user-curated picks, 2026-05-15)
+============================================================================
+All audio served via raw.githubusercontent.com. Verified HTTP 200.
+Previous version (royalty-free substitutes) preserved at /original.html for A/B.
+
+NOTE: Most slots now use actual Star Wars film/game audio (LucasFilm/Disney IP).
+Appropriate for personal-session use; do not redistribute the URL publicly.
 
 AMBIENT (loop toggles, one active at a time):
-  ship_hum        https://raw.githubusercontent.com/scottschiller/SURVIVOR/master/audio/ship-thrust-loop.mp3
-                  CC BY-NC 3.0 | scottschiller/SURVIVOR
-  deep_space      https://raw.githubusercontent.com/Tonejs/audio/master/loop/drone.mp3
-                  CC BY-NC-SA 4.0 | Tonejs/audio
-  imperial_base   https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/ominous.mp3
-                  CC BY-NC-SA 4.0 | Tonejs/audio
-  jungle          https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/jungle.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-  cantina_crowd   https://raw.githubusercontent.com/mdn/webaudio-examples/main/voice-change-o-matic/audio/concert-crowd.mp3
-                  CC0 1.0 | mdn/webaudio-examples
+  ship_hum        JediSith Starship — 1hr SWTOR cockpit loop          [LFL/Bioware]
+  deep_space      "Cryosleep" by Adventure Music — cold drift drone   [royalty-free]
+  imperial_base   SWBF2 Kamino Cloning Facility ASMR                  [LFL/EA]
+  jungle          "Moon of Endor" SW ambience                         [LFL]
+  cantina_crowd   "Outer-Rim Cantina" SW background ambience          [LFL]
 
-MUSIC (loop toggles, separate channel, one active at a time):
-  music_imperial  https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/secret.mp3
-                  CC0 1.0 | mdn/dom-examples
-                  [SUBSTITUTION for Andor infiltration cue — royalty-free dark cinematic]
-  music_combat    https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/sounds/Project_Utopia.mp3
-                  CC0 1.0 "Project Utopia" by congusbongus | mrdoob/three.js
-                  [SUBSTITUTION for SW battle music — royalty-free orchestral action]
-  music_cantina   https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/PTY_-_Hero_Quest_-_Piano.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-                  [SUBSTITUTION for Solo cantina swagger — royalty-free piano]
-  music_gambling  https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/alignment.mp3
-                  CC0 1.0 | mdn/dom-examples
-                  [SUBSTITUTION for tense gambling music — royalty-free moody ambient]
-  music_debris    https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/organ-echo-chords.mp3
-                  CC BY-NC-SA 4.0 | Tonejs/audio
-                  [SUBSTITUTION for cold debris field music — eerie organ-echo]
-  music_dogfight  https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/CatAstroPhi_shmup_normal.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-                  [SUBSTITUTION for dogfight music — fast-paced shmup action]
+MUSIC (loop toggles, separate channel):
+  music_imperial  Open-Galaxy "darkside" Imperial-March-coded         [fan-composed]
+  music_combat    JW ESB — "Attacking A Star Destroyer"               [LFL OST]
+  music_cantina   THE Cantina Band track (John Williams)              [LFL OST]
+  music_gambling  JW ESB — "Lando's Palace"                          [LFL OST]
+  music_debris    TabletopAudio "Lunar Outpost" — cold-space drone    [CC-BY-NC-ND]
+  music_dogfight  JW — "Falcon vs The TIE Fighters"                   [LFL OST]
 
-COMBAT & ACTION (one-shots, except saber_hum which loops while held):
-  blaster         https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/blaster.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-  saber_ignite    https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/kyobi/wavs/whoosh.wav
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-                  [SUBSTITUTION — authentic SW saber ignite is Disney/Lucasfilm IP]
-  saber_hum       https://raw.githubusercontent.com/pixijs/sound/main/examples/resources/buzzer.mp3
-                  MIT | pixijs/sound
-                  [SUBSTITUTION — authentic SW saber hum is Disney/Lucasfilm IP]
-  tie_scream      https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/ga-217_missile_launch.wav
-                  CC BY-NC 3.0 (freesound.org sources) | scottschiller/ArmorAlley
-                  [SUBSTITUTION — authentic TIE scream is Disney/Lucasfilm IP]
-  turbolaser      https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/hq-explosion-with-debris.wav
-                  CC BY-NC 3.0 | scottschiller/ArmorAlley
-  explosion       https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/explosion.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-  hull_impact     https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/metal-hit-1.wav
-                  CC BY-NC 3.0 | scottschiller/ArmorAlley
+COMBAT & ACTION (one-shots; saber_hum loops while held):
+  blaster         Movie "Blaster.wav" — actual SW blaster             [LFL]
+  saber_ignite    Movie "Lightsaber On.wav" — snap-hiss               [LFL]
+  saber_hum       alvinj/Lightsaber "hum-2.wav" — canonical drone     [LFL fan-archive]
+  tie_scream      Open-Galaxy "engine01_tiefighter.wav" — TIE pass    [LFL-derived]
+  turbolaser      "Quadlaser turret fire" — Falcon quad-cannon burst  [LFL]
+  explosion       "TIE fighter explode" — classic SW ship-pop         [LFL]
+  hull_impact     Open-Galaxy "impact01_laserhitshield.wav"           [LFL-derived]
 
 SPECIFIC MOMENTS:
-  imperial_alarm  https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/effects/siren.wav
-                  Apache 2.0 | cwilso/web-audio-samples
-  rancor_roar     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl1.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-                  [SUBSTITUTION — generic creature growl, not the actual Rancor sound]
-  chewie_roar     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl17.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
-                  [SUBSTITUTION — generic creature growl variant, not actual Chewbacca]
-  gambling_table  https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/pool-table/rack1.wav
-                  Apache 2.0 | cwilso/web-audio-samples
-                  [SUBSTITUTION — billiard-ball rack as ambient table noise]
-  beacon_ping     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/p-ping.mp3
-                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+  imperial_alarm  "Battle alarm" — SW Imperial alert klaxon           [LFL]
+  rancor_roar     Generic creature growl (no clean rancor.wav found)  [Phaser3 MIT]
+  chewie_roar     "Chewbacca roar" — classic howl                     [LFL]
+  gambling_table  KOTOR "Pazaak" — actual SW card-game theme          [LFL/Bioware]
+  beacon_ping     Open-Galaxy homing-beacon idle ping (looping)       [LFL-derived]
 
-STABILITY (raw.githubusercontent.com URLs follow branch HEADs, not pinned commits):
-  HIGH RISK   — mrdoob/three.js @ dev (active dev branch, files move/rename)
-  MEDIUM RISK — photonstorm/phaser3-examples, scottschiller/ArmorAlley, scottschiller/SURVIVOR,
-                Tonejs/audio, pixijs/sound (active but assets are stable)
-  LOW RISK    — mdn/dom-examples, mdn/webaudio-examples, cwilso/web-audio-samples
-                (official/canonical sample repos)
+STABILITY:
+  LeeDurant/swrpg-sounds is now the dominant source (single-maintainer, modest
+  DMCA risk). MichaelEGA/Open-Galaxy and cjmartin20/Sounds-Of-Star-Wars carry
+  similar risk. rsek/tabletop-audio-tracks, alvinj/Lightsaber, MDN repos are
+  long-term stable. If any URL goes 404 later, the soundboard's error handler
+  auto-disables that one button — the rest keep working.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -388,35 +355,35 @@ STABILITY (raw.githubusercontent.com URLs follow branch HEADs, not pinned commit
 
     const SOUNDS = [
       // AMBIENT
-      { id:'ship_hum',       label:'Ship Hum',              url:'https://raw.githubusercontent.com/scottschiller/SURVIVOR/master/audio/ship-thrust-loop.mp3',                                       type:'loop-toggle', channel:'ambient' },
-      { id:'deep_space',     label:'Deep Space',            url:'https://raw.githubusercontent.com/Tonejs/audio/master/loop/drone.mp3',                                                              type:'loop-toggle', channel:'ambient' },
-      { id:'imperial_base',  label:'Imperial Base',         url:'https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/ominous.mp3',                                              type:'loop-toggle', channel:'ambient' },
-      { id:'jungle',         label:'Alien Jungle',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/jungle.mp3',                              type:'loop-toggle', channel:'ambient' },
-      { id:'cantina_crowd',  label:'Cantina Crowd',         url:'https://raw.githubusercontent.com/mdn/webaudio-examples/main/voice-change-o-matic/audio/concert-crowd.mp3',                         type:'loop-toggle', channel:'ambient' },
+      { id:'ship_hum',       label:'Ship Hum',              url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/JediSith%20Starship%20(1%20hr)%20-%20Star%20Wars%20Background%20Ambience.mp3',                                       type:'loop-toggle', channel:'ambient' },
+      { id:'deep_space',     label:'Deep Space',            url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Cryosleep%20-%20by%20Adventure%20Music.mp3',                                                              type:'loop-toggle', channel:'ambient' },
+      { id:'imperial_base',  label:'Imperial Base',         url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20Star%20Wars%20Battlefront%202%20Ambience%20-%20Kamino%20Cloning%20Facility%20%5BASMR%2C%20White%20Noise%2C%20Relaxation%5D%20%23StarWars__2MLiVQgccI.mp3',                                              type:'loop-toggle', channel:'ambient' },
+      { id:'jungle',         label:'Alien Jungle',          url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/ambience/y2mate.com%20-%20Star%20Wars%20Music%20and%20Ambience%20Moon%20of%20Endor_w_gAoTPt1QA.mp3',                              type:'loop-toggle', channel:'ambient' },
+      { id:'cantina_crowd',  label:'Cantina Crowd',         url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Outer-Rim%20Cantina%20(Star%20Wars%20Background%20Ambience).mp3',                         type:'loop-toggle', channel:'ambient' },
 
       // MUSIC
-      { id:'music_imperial', label:'Imperial Infiltration', url:'https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/secret.mp3',                                           type:'loop-toggle', channel:'music' },
-      { id:'music_combat',   label:'Combat Action',         url:'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/sounds/Project_Utopia.mp3',                                          type:'loop-toggle', channel:'music' },
-      { id:'music_cantina',  label:'Cantina Swagger',       url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/PTY_-_Hero_Quest_-_Piano.mp3',            type:'loop-toggle', channel:'music' },
-      { id:'music_gambling', label:'Tense Gambling',        url:'https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/alignment.mp3',                                        type:'loop-toggle', channel:'music' },
-      { id:'music_debris',   label:'Debris Field',          url:'https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/organ-echo-chords.mp3',                                    type:'loop-toggle', channel:'music' },
-      { id:'music_dogfight', label:'Dogfight',              url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/CatAstroPhi_shmup_normal.mp3',            type:'loop-toggle', channel:'music' },
+      { id:'music_imperial', label:'Imperial Infiltration', url:'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/musicclips/darkside.mp3',                                           type:'loop-toggle', channel:'music' },
+      { id:'music_combat',   label:'Combat Action',         url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%202%20-%2003%20-%20Attacking%20A%20Star%20Destroyer.mp3',                                          type:'loop-toggle', channel:'music' },
+      { id:'music_cantina',  label:'Cantina Swagger',       url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Cantina%20band.mp3',            type:'loop-toggle', channel:'music' },
+      { id:'music_gambling', label:'Tense Gambling',        url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/John%20Williams%20-%20S.W.%20Ep.%20V%20-%20CD%202%20-%2006%20-%20Lando%27s%20Palace.mp3',                                        type:'loop-toggle', channel:'music' },
+      { id:'music_debris',   label:'Debris Field',          url:'https://raw.githubusercontent.com/rsek/tabletop-audio-tracks/master/tracks/106_Lunar_Outpost.mp3',                                    type:'loop-toggle', channel:'music' },
+      { id:'music_dogfight', label:'Dogfight',              url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/Music%20Falcon%20vs%20The%20TIE%20fighters.mp3',            type:'loop-toggle', channel:'music' },
 
       // COMBAT & ACTION
-      { id:'blaster',        label:'Blaster Fire',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/blaster.mp3',                type:'oneshot',     channel:'sfx' },
-      { id:'saber_ignite',   label:'Saber Ignite',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/kyobi/wavs/whoosh.wav',                   type:'oneshot',     channel:'sfx' },
-      { id:'saber_hum',      label:'Saber Hum',             url:'https://raw.githubusercontent.com/pixijs/sound/main/examples/resources/buzzer.mp3',                                                  type:'loop-hold',   channel:'sfx', hint:'hold' },
-      { id:'tie_scream',     label:'TIE FIGHTER SCREAM',    url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/ga-217_missile_launch.wav',                      type:'oneshot',     channel:'sfx', emphasis:'tie' },
-      { id:'turbolaser',     label:'Turbolaser',            url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/hq-explosion-with-debris.wav',                   type:'oneshot',     channel:'sfx' },
-      { id:'explosion',      label:'Explosion',             url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/explosion.mp3',              type:'oneshot',     channel:'sfx' },
-      { id:'hull_impact',    label:'Hull Impact',           url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/metal-hit-1.wav',                                type:'oneshot',     channel:'sfx' },
+      { id:'blaster',        label:'Blaster Fire',          url:'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Blaster.wav',                type:'oneshot',     channel:'sfx' },
+      { id:'saber_ignite',   label:'Saber Ignite',          url:'https://raw.githubusercontent.com/cjmartin20/Sounds-Of-Star-Wars/main/Star%20Wars%20Sounds/Lightsaber%20On.wav',                   type:'oneshot',     channel:'sfx' },
+      { id:'saber_hum',      label:'Saber Hum',             url:'https://raw.githubusercontent.com/alvinj/Lightsaber/master/resources/sound-effects/renamed/hum-2.wav',                                                  type:'loop-hold',   channel:'sfx', hint:'hold' },
+      { id:'tie_scream',     label:'TIE FIGHTER SCREAM',    url:'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/engine01_tiefighter.wav',                      type:'oneshot',     channel:'sfx', emphasis:'tie' },
+      { id:'turbolaser',     label:'Turbolaser',            url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Weapons/Quadlaser%20turret%20fire.mp3',                   type:'oneshot',     channel:'sfx' },
+      { id:'explosion',      label:'Explosion',             url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Vehicles/TIE%20fighter%20explode.mp3',              type:'oneshot',     channel:'sfx' },
+      { id:'hull_impact',    label:'Hull Impact',           url:'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/impact01_laserhitshield.wav',                                type:'oneshot',     channel:'sfx' },
 
       // SPECIFIC MOMENTS
-      { id:'imperial_alarm', label:'⚠  IMPERIAL ALARM',     url:'https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/effects/siren.wav',                          type:'loop-toggle', channel:'sfx', emphasis:'alarm' },
+      { id:'imperial_alarm', label:'⚠  IMPERIAL ALARM',     url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Alarms/Battle%20alarm.mp3',                          type:'loop-toggle', channel:'sfx', emphasis:'alarm' },
       { id:'rancor_roar',    label:'Rancor Roar',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl1.mp3',                     type:'oneshot',     channel:'sfx' },
-      { id:'chewie_roar',    label:'Chewie Roar',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl17.mp3',                    type:'oneshot',     channel:'sfx' },
-      { id:'gambling_table', label:'Gambling Table',        url:'https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/pool-table/rack1.wav',                       type:'oneshot',     channel:'sfx' },
-      { id:'beacon_ping',    label:'Beacon Ping',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/p-ping.mp3',                 type:'oneshot',     channel:'sfx' },
+      { id:'chewie_roar',    label:'Chewie Roar',           url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/effects/Voices/Chewbacca%20roar.mp3',                    type:'oneshot',     channel:'sfx' },
+      { id:'gambling_table', label:'Gambling Table',        url:'https://raw.githubusercontent.com/LeeDurant/swrpg-sounds/master/Audio/Music/KOTOR/14%20Pazaak.mp3',                       type:'oneshot',     channel:'sfx' },
+      { id:'beacon_ping',    label:'Beacon Ping',           url:'https://raw.githubusercontent.com/MichaelEGA/Open-Galaxy/main/Assets/Resources/audio/audioclips/homing_beacon_idle3.wav',                 type:'oneshot',     channel:'sfx' },
     ];
 
     const SECTIONS = [

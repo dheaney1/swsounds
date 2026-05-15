@@ -1,0 +1,644 @@
+<!--
+SESSION SOUNDBOARD — AUDIO URL MANIFEST
+=======================================
+All sources are publicly accessible direct files served via raw.githubusercontent.com.
+No CORS attribute is set on <audio>, so playback works without ACAO headers.
+Verified HTTP 200 + audio/* Content-Type on 2026-05-14.
+
+AMBIENT (loop toggles, one active at a time):
+  ship_hum        https://raw.githubusercontent.com/scottschiller/SURVIVOR/master/audio/ship-thrust-loop.mp3
+                  CC BY-NC 3.0 | scottschiller/SURVIVOR
+  deep_space      https://raw.githubusercontent.com/Tonejs/audio/master/loop/drone.mp3
+                  CC BY-NC-SA 4.0 | Tonejs/audio
+  imperial_base   https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/ominous.mp3
+                  CC BY-NC-SA 4.0 | Tonejs/audio
+  jungle          https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/jungle.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+  cantina_crowd   https://raw.githubusercontent.com/mdn/webaudio-examples/main/voice-change-o-matic/audio/concert-crowd.mp3
+                  CC0 1.0 | mdn/webaudio-examples
+
+MUSIC (loop toggles, separate channel, one active at a time):
+  music_imperial  https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/secret.mp3
+                  CC0 1.0 | mdn/dom-examples
+                  [SUBSTITUTION for Andor infiltration cue — royalty-free dark cinematic]
+  music_combat    https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/sounds/Project_Utopia.mp3
+                  CC0 1.0 "Project Utopia" by congusbongus | mrdoob/three.js
+                  [SUBSTITUTION for SW battle music — royalty-free orchestral action]
+  music_cantina   https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/PTY_-_Hero_Quest_-_Piano.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+                  [SUBSTITUTION for Solo cantina swagger — royalty-free piano]
+  music_gambling  https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/alignment.mp3
+                  CC0 1.0 | mdn/dom-examples
+                  [SUBSTITUTION for tense gambling music — royalty-free moody ambient]
+  music_debris    https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/organ-echo-chords.mp3
+                  CC BY-NC-SA 4.0 | Tonejs/audio
+                  [SUBSTITUTION for cold debris field music — eerie organ-echo]
+  music_dogfight  https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/CatAstroPhi_shmup_normal.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+                  [SUBSTITUTION for dogfight music — fast-paced shmup action]
+
+COMBAT & ACTION (one-shots, except saber_hum which loops while held):
+  blaster         https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/blaster.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+  saber_ignite    https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/kyobi/wavs/whoosh.wav
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+                  [SUBSTITUTION — authentic SW saber ignite is Disney/Lucasfilm IP]
+  saber_hum       https://raw.githubusercontent.com/pixijs/sound/main/examples/resources/buzzer.mp3
+                  MIT | pixijs/sound
+                  [SUBSTITUTION — authentic SW saber hum is Disney/Lucasfilm IP]
+  tie_scream      https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/ga-217_missile_launch.wav
+                  CC BY-NC 3.0 (freesound.org sources) | scottschiller/ArmorAlley
+                  [SUBSTITUTION — authentic TIE scream is Disney/Lucasfilm IP]
+  turbolaser      https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/hq-explosion-with-debris.wav
+                  CC BY-NC 3.0 | scottschiller/ArmorAlley
+  explosion       https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/explosion.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+  hull_impact     https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/metal-hit-1.wav
+                  CC BY-NC 3.0 | scottschiller/ArmorAlley
+
+SPECIFIC MOMENTS:
+  imperial_alarm  https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/effects/siren.wav
+                  Apache 2.0 | cwilso/web-audio-samples
+  rancor_roar     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl1.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+                  [SUBSTITUTION — generic creature growl, not the actual Rancor sound]
+  chewie_roar     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl17.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+                  [SUBSTITUTION — generic creature growl variant, not actual Chewbacca]
+  gambling_table  https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/pool-table/rack1.wav
+                  Apache 2.0 | cwilso/web-audio-samples
+                  [SUBSTITUTION — billiard-ball rack as ambient table noise]
+  beacon_ping     https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/p-ping.mp3
+                  MIT (non-commercial assets) | photonstorm/phaser3-examples
+
+STABILITY (raw.githubusercontent.com URLs follow branch HEADs, not pinned commits):
+  HIGH RISK   — mrdoob/three.js @ dev (active dev branch, files move/rename)
+  MEDIUM RISK — photonstorm/phaser3-examples, scottschiller/ArmorAlley, scottschiller/SURVIVOR,
+                Tonejs/audio, pixijs/sound (active but assets are stable)
+  LOW RISK    — mdn/dom-examples, mdn/webaudio-examples, cwilso/web-audio-samples
+                (official/canonical sample repos)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#06060d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Session Soundboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #06060d;
+      --surface: #13131e;
+      --surface-2: #1c1c2a;
+      --border: #262636;
+      --text: #dde0f0;
+      --text-dim: #777890;
+      --accent: #f0b428;
+      --red: #b03020;
+      --red-bright: #e84030;
+      --green: #50c070;
+      --ambient-bg: #0d2010;
+      --ambient-border: #40a060;
+      --ambient-text: #80ff9a;
+      --music-bg: #0d1030;
+      --music-border: #4060c0;
+      --music-text: #99a8ff;
+      --alarm-idle-bg: #200808;
+      --alarm-idle-border: #802020;
+      --alarm-active-bg: #700000;
+      --alarm-active-border: #ff3030;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: 32px;
+      overflow-x: hidden;
+    }
+
+    /* ─── STICKY HEADER ─── */
+    #top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #stop-all {
+      width: 100%;
+      height: 54px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    #stop-all:active { background: var(--red-bright); }
+    #controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #vol-label {
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    #volume {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: #2a2a3a;
+      border-radius: 2px;
+      outline: none;
+    }
+    #volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    #volume::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+    }
+    #wake-status {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      white-space: nowrap;
+      min-width: 56px;
+      text-align: right;
+    }
+    #wake-status.on { color: var(--green); }
+
+    /* ─── MAIN GRID ─── */
+    #main {
+      padding: 14px 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-title {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 540px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (min-width: 800px) { .grid { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      position: relative;
+      min-height: 68px;
+      padding: 10px 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-align: center;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.22;
+    }
+    .btn .hint {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn:disabled::after {
+      content: "✕";
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      font-size: 0.6rem;
+      color: var(--text-dim);
+    }
+
+    /* One-shot tap flash */
+    .btn.flash {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Ambient channel — active */
+    .btn.ambient-on {
+      background: var(--ambient-bg);
+      border-color: var(--ambient-border);
+      color: var(--ambient-text);
+      box-shadow: 0 0 12px rgba(80, 200, 120, 0.28);
+    }
+
+    /* Music channel — active */
+    .btn.music-on {
+      background: var(--music-bg);
+      border-color: var(--music-border);
+      color: var(--music-text);
+      box-shadow: 0 0 12px rgba(80, 120, 240, 0.28);
+    }
+
+    /* SFX loop active (e.g. alarm if not styled as alarm) */
+    .btn.sfx-on {
+      background: #1a0a2a;
+      border-color: #8844aa;
+      color: #cc88ff;
+    }
+
+    /* Hold-to-play (saber hum) */
+    .btn.holding {
+      background: #100838;
+      border-color: #6044c8;
+      color: #b6a8ff;
+      box-shadow: 0 0 14px rgba(96, 68, 200, 0.4);
+    }
+
+    /* IMPERIAL ALARM — full-width, big, red, pulses when on */
+    .btn.alarm {
+      grid-column: 1 / -1;
+      min-height: 84px;
+      background: var(--alarm-idle-bg);
+      border: 2px solid var(--alarm-idle-border);
+      color: #ff7a7a;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .btn.alarm.sfx-on {
+      background: var(--alarm-active-bg);
+      border-color: var(--alarm-active-border);
+      color: #ffffff;
+      animation: alarm-pulse 0.85s ease-in-out infinite;
+    }
+    @keyframes alarm-pulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 48, 48, 0.35); }
+      50%      { box-shadow: 0 0 32px rgba(255, 64, 64, 0.85); }
+    }
+
+    /* TIE FIGHTER — span 2 cols, amber-accented */
+    .btn.tie {
+      grid-column: span 2;
+      min-height: 76px;
+      background: #15110a;
+      border: 2px solid #8b6a00;
+      color: var(--accent);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .btn.tie.flash {
+      background: #2a2200;
+      border-color: var(--accent);
+      color: #fff3c0;
+    }
+
+    @media (min-width: 540px) {
+      .btn.alarm { grid-column: 1 / -1; }
+      .btn.tie { grid-column: span 2; }
+    }
+
+    /* Footer note */
+    #footer {
+      margin-top: 24px;
+      padding: 0 14px;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <header id="top-bar">
+    <button id="stop-all" type="button">■ STOP ALL</button>
+    <div id="controls-row">
+      <span id="vol-label">VOL</span>
+      <input type="range" id="volume" min="0" max="1" step="0.02" value="0.8" aria-label="Master volume">
+      <span id="wake-status">◎ SLEEP</span>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="footer">May the Force be with you.</div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const SOUNDS = [
+      // AMBIENT
+      { id:'ship_hum',       label:'Ship Hum',              url:'https://raw.githubusercontent.com/scottschiller/SURVIVOR/master/audio/ship-thrust-loop.mp3',                                       type:'loop-toggle', channel:'ambient' },
+      { id:'deep_space',     label:'Deep Space',            url:'https://raw.githubusercontent.com/Tonejs/audio/master/loop/drone.mp3',                                                              type:'loop-toggle', channel:'ambient' },
+      { id:'imperial_base',  label:'Imperial Base',         url:'https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/ominous.mp3',                                              type:'loop-toggle', channel:'ambient' },
+      { id:'jungle',         label:'Alien Jungle',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/jungle.mp3',                              type:'loop-toggle', channel:'ambient' },
+      { id:'cantina_crowd',  label:'Cantina Crowd',         url:'https://raw.githubusercontent.com/mdn/webaudio-examples/main/voice-change-o-matic/audio/concert-crowd.mp3',                         type:'loop-toggle', channel:'ambient' },
+
+      // MUSIC
+      { id:'music_imperial', label:'Imperial Infiltration', url:'https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/secret.mp3',                                           type:'loop-toggle', channel:'music' },
+      { id:'music_combat',   label:'Combat Action',         url:'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/sounds/Project_Utopia.mp3',                                          type:'loop-toggle', channel:'music' },
+      { id:'music_cantina',  label:'Cantina Swagger',       url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/PTY_-_Hero_Quest_-_Piano.mp3',            type:'loop-toggle', channel:'music' },
+      { id:'music_gambling', label:'Tense Gambling',        url:'https://raw.githubusercontent.com/mdn/dom-examples/main/media-session/tracks/alignment.mp3',                                        type:'loop-toggle', channel:'music' },
+      { id:'music_debris',   label:'Debris Field',          url:'https://raw.githubusercontent.com/Tonejs/audio/master/drum-samples/loops/organ-echo-chords.mp3',                                    type:'loop-toggle', channel:'music' },
+      { id:'music_dogfight', label:'Dogfight',              url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/CatAstroPhi_shmup_normal.mp3',            type:'loop-toggle', channel:'music' },
+
+      // COMBAT & ACTION
+      { id:'blaster',        label:'Blaster Fire',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/blaster.mp3',                type:'oneshot',     channel:'sfx' },
+      { id:'saber_ignite',   label:'Saber Ignite',          url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/kyobi/wavs/whoosh.wav',                   type:'oneshot',     channel:'sfx' },
+      { id:'saber_hum',      label:'Saber Hum',             url:'https://raw.githubusercontent.com/pixijs/sound/main/examples/resources/buzzer.mp3',                                                  type:'loop-hold',   channel:'sfx', hint:'hold' },
+      { id:'tie_scream',     label:'TIE FIGHTER SCREAM',    url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/ga-217_missile_launch.wav',                      type:'oneshot',     channel:'sfx', emphasis:'tie' },
+      { id:'turbolaser',     label:'Turbolaser',            url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/hq-explosion-with-debris.wav',                   type:'oneshot',     channel:'sfx' },
+      { id:'explosion',      label:'Explosion',             url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/explosion.mp3',              type:'oneshot',     channel:'sfx' },
+      { id:'hull_impact',    label:'Hull Impact',           url:'https://raw.githubusercontent.com/scottschiller/ArmorAlley/master/assets/audio/wav/metal-hit-1.wav',                                type:'oneshot',     channel:'sfx' },
+
+      // SPECIFIC MOMENTS
+      { id:'imperial_alarm', label:'⚠  IMPERIAL ALARM',     url:'https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/effects/siren.wav',                          type:'loop-toggle', channel:'sfx', emphasis:'alarm' },
+      { id:'rancor_roar',    label:'Rancor Roar',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl1.mp3',                     type:'oneshot',     channel:'sfx' },
+      { id:'chewie_roar',    label:'Chewie Roar',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/monsters/growl17.mp3',                    type:'oneshot',     channel:'sfx' },
+      { id:'gambling_table', label:'Gambling Table',        url:'https://raw.githubusercontent.com/cwilso/web-audio-samples/master/samples/audio/sounds/pool-table/rack1.wav',                       type:'oneshot',     channel:'sfx' },
+      { id:'beacon_ping',    label:'Beacon Ping',           url:'https://raw.githubusercontent.com/photonstorm/phaser3-examples/master/public/assets/audio/SoundEffects/p-ping.mp3',                 type:'oneshot',     channel:'sfx' },
+    ];
+
+    const SECTIONS = [
+      { label:'Ambient',          ids:['ship_hum','deep_space','imperial_base','jungle','cantina_crowd'] },
+      { label:'Music',            ids:['music_imperial','music_combat','music_cantina','music_gambling','music_debris','music_dogfight'] },
+      { label:'Combat & Action',  ids:['blaster','saber_ignite','saber_hum','tie_scream','turbolaser','explosion','hull_impact'] },
+      { label:'Specific Moments', ids:['imperial_alarm','rancor_roar','chewie_roar','gambling_table','beacon_ping'] },
+    ];
+
+    const VOL_KEY = 'sb-vol';
+    let masterVol = clamp(parseFloat(localStorage.getItem(VOL_KEY) || '0.8'), 0, 1);
+
+    const audioMap = Object.create(null);
+    const btnMap = Object.create(null);
+    let activeAmbient = null;
+    let activeMusic = null;
+    const activeSfxLoops = new Set();
+    const lastFired = Object.create(null);
+    let wakeLock = null;
+
+    function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, isFinite(n) ? n : lo)); }
+
+    function buildUI() {
+      const main = document.getElementById('main');
+      const byId = Object.fromEntries(SOUNDS.map(s => [s.id, s]));
+
+      for (const sec of SECTIONS) {
+        const section = document.createElement('section');
+        const title = document.createElement('div');
+        title.className = 'section-title';
+        title.textContent = sec.label;
+        section.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        for (const id of sec.ids) {
+          const sound = byId[id];
+          if (!sound) continue;
+          const btn = makeButton(sound);
+          grid.appendChild(btn);
+          btnMap[id] = btn;
+        }
+        section.appendChild(grid);
+        main.appendChild(section);
+      }
+    }
+
+    function makeButton(sound) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn';
+      btn.dataset.id = sound.id;
+      if (sound.emphasis === 'alarm') btn.classList.add('alarm');
+      if (sound.emphasis === 'tie')   btn.classList.add('tie');
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = sound.label;
+      btn.appendChild(labelSpan);
+
+      if (sound.hint) {
+        const hintEl = document.createElement('span');
+        hintEl.className = 'hint';
+        hintEl.textContent = sound.hint;
+        btn.appendChild(hintEl);
+      }
+
+      // Build the Audio element with preload metadata so errors surface early.
+      const audio = new Audio();
+      audio.preload = 'metadata';
+      if (sound.type !== 'oneshot') audio.loop = true;
+      audio.volume = masterVol;
+      audio.src = sound.url;
+      audioMap[sound.id] = audio;
+
+      audio.addEventListener('error', () => {
+        btn.disabled = true;
+        btn.title = 'Failed to load: ' + sound.url;
+      });
+
+      if (sound.type === 'loop-hold') {
+        btn.addEventListener('pointerdown', (e) => {
+          if (btn.disabled) return;
+          e.preventDefault();
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          btn.classList.add('holding');
+          audio.volume = masterVol;
+          try { audio.currentTime = 0; } catch (_) {}
+          audio.play().catch(() => {});
+          acquireWakeLock();
+        });
+        const release = () => {
+          btn.classList.remove('holding');
+          audio.pause();
+          try { audio.currentTime = 0; } catch (_) {}
+        };
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointercancel', release);
+        btn.addEventListener('lostpointercapture', release);
+      } else if (sound.type === 'loop-toggle') {
+        btn.addEventListener('click', () => handleToggle(sound, btn, audio));
+      } else {
+        btn.addEventListener('click', () => handleOneShot(sound, btn, audio));
+      }
+
+      return btn;
+    }
+
+    function handleToggle(sound, btn, audio) {
+      acquireWakeLock();
+      if (sound.channel === 'ambient') {
+        if (activeAmbient === sound.id) {
+          stopAudio(audio);
+          btn.classList.remove('ambient-on');
+          activeAmbient = null;
+        } else {
+          if (activeAmbient) {
+            stopAudio(audioMap[activeAmbient]);
+            btnMap[activeAmbient]?.classList.remove('ambient-on');
+          }
+          audio.volume = masterVol;
+          try { audio.currentTime = 0; } catch (_) {}
+          audio.play().catch(() => {});
+          btn.classList.add('ambient-on');
+          activeAmbient = sound.id;
+        }
+      } else if (sound.channel === 'music') {
+        if (activeMusic === sound.id) {
+          stopAudio(audio);
+          btn.classList.remove('music-on');
+          activeMusic = null;
+        } else {
+          if (activeMusic) {
+            stopAudio(audioMap[activeMusic]);
+            btnMap[activeMusic]?.classList.remove('music-on');
+          }
+          audio.volume = masterVol;
+          try { audio.currentTime = 0; } catch (_) {}
+          audio.play().catch(() => {});
+          btn.classList.add('music-on');
+          activeMusic = sound.id;
+        }
+      } else {
+        // sfx loop-toggle (e.g. alarm)
+        if (activeSfxLoops.has(sound.id)) {
+          stopAudio(audio);
+          btn.classList.remove('sfx-on');
+          activeSfxLoops.delete(sound.id);
+        } else {
+          audio.volume = masterVol;
+          try { audio.currentTime = 0; } catch (_) {}
+          audio.play().catch(() => {});
+          btn.classList.add('sfx-on');
+          activeSfxLoops.add(sound.id);
+        }
+      }
+    }
+
+    function handleOneShot(sound, btn, audio) {
+      const now = Date.now();
+      if ((now - (lastFired[sound.id] || 0)) < 500) return;
+      lastFired[sound.id] = now;
+
+      if (btn._flashTimer) clearTimeout(btn._flashTimer);
+      btn.classList.add('flash');
+      btn._flashTimer = setTimeout(() => btn.classList.remove('flash'), 170);
+
+      audio.volume = masterVol;
+      try { audio.currentTime = 0; } catch (_) {}
+      audio.play().catch(() => {});
+      acquireWakeLock();
+    }
+
+    function stopAudio(audio) {
+      if (!audio) return;
+      audio.pause();
+      try { audio.currentTime = 0; } catch (_) {}
+    }
+
+    function stopAll() {
+      for (const audio of Object.values(audioMap)) stopAudio(audio);
+      for (const btn of Object.values(btnMap)) {
+        btn.classList.remove('ambient-on', 'music-on', 'sfx-on', 'holding', 'flash');
+      }
+      activeAmbient = null;
+      activeMusic = null;
+      activeSfxLoops.clear();
+    }
+
+    async function acquireWakeLock() {
+      if (!('wakeLock' in navigator)) return;
+      if (wakeLock && !wakeLock.released) return;
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        setWakeStatus(true);
+        wakeLock.addEventListener('release', () => setWakeStatus(false), { once: true });
+      } catch (_) { /* user activation required or unsupported */ }
+    }
+
+    function setWakeStatus(on) {
+      const el = document.getElementById('wake-status');
+      if (!el) return;
+      el.textContent = on ? '◉ AWAKE' : '◎ SLEEP';
+      el.classList.toggle('on', on);
+    }
+
+    // Wire global controls
+    document.getElementById('stop-all').addEventListener('click', stopAll);
+
+    const volSlider = document.getElementById('volume');
+    volSlider.value = String(masterVol);
+    volSlider.addEventListener('input', (e) => {
+      masterVol = clamp(parseFloat(e.target.value), 0, 1);
+      for (const audio of Object.values(audioMap)) audio.volume = masterVol;
+      try { localStorage.setItem(VOL_KEY, String(masterVol)); } catch (_) {}
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') acquireWakeLock();
+    });
+
+    buildUI();
+  })();
+  </script>
+</body>
+</html>
